@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #2b001f, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* CONTENEDOR */
+#presentation {
+    width: 85vw;
+    height: 85vh;
+    max-width: 1400px;
+    max-height: 800px;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(255, 105, 180, 0.35);
+    background: black;
+}
+
+/* DIAPOSITIVAS */
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 1.4s ease, transform 1.4s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: black;
+}
+
+/* BOTÓN SIGUIENTE */
+#nextBtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 22px;
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+}
+
+#nextBtn:hover {
+    background: rgba(255,255,255,0.2);
+    transform: scale(1.05);
+}
+
+/* BOTÓN TE AMO */
+#loveBtn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    padding: 26px 60px;
+    font-size: 42px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(45deg, #ff4d88, #ff99cc);
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+    animation: heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+</style>
+</head>
+<body>
+
+<div id="presentation">
+
+    <button id="nextBtn">Siguiente</button>
+
+    <div class="slide active"><img src="mes/portada.png"></div>
+    <div class="slide"><img src="mes/gatoconflores.png"></div>
+    <div class="slide"><img src="mes/carta.png"></div>
+    <div class="slide"><img src="mes/collag.png"></div>
+    <div class="slide"><img src="mes/cupon.png"></div>
+    <div class="slide"><img src="mes/estrellas.png"></div>
+
+    <button id="loveBtn">TE AMO ❤️</button>
+
+</div>
+
+<audio id="music" src="mes/cancion.mp3" loop></audio>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const nextBtn = document.getElementById('nextBtn');
+const loveBtn = document.getElementById('loveBtn');
+const music = document.getElementById('music');
+
+let current = 0;
+
+// MÚSICA AUTOPLAY (compatible)
+window.addEventListener('click', () => {
+    music.play().catch(()=>{});
+}, { once: true });
+
+function showSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+
+    if (index === slides.length - 1) {
+        nextBtn.style.display = 'none';
+        loveBtn.style.display = 'block';
+    } else {
+        nextBtn.style.display = 'block';
+        loveBtn.style.display = 'none';
+    }
+}
+
+nextBtn.addEventListener('click', () => {
+    if (current < slides.length - 1) {
+        current++;
+        showSlide(current);
+    }
+});
+
+loveBtn.addEventListener('click', () => {
+    current = 0;
+    showSlide(current);
+});
+
+</script>
+
+</body>
+</html>
